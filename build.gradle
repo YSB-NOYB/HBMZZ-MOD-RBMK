@@ -1,0 +1,82 @@
+buildscript {
+    repositories {
+        maven { url = 'https://maven.minecraftforge.net/' }
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'net.minecraftforge.gradle:ForgeGradle:2.3-SNAPSHOT'
+    }
+}
+
+apply plugin: 'net.minecraftforge.gradle.forge'
+
+version = '1.0.0'
+group = 'com.hbmzzrbmk'
+archivesBaseName = 'hbmzz-rbmk'
+
+sourceCompatibility = targetCompatibility = '1.8'
+
+tasks.withType(JavaCompile) {
+    options.encoding = 'UTF-8'
+    options.compilerArgs << '-proc:none'
+}
+
+minecraft {
+    version = '1.12.2-14.23.5.2847'
+    runDir = 'run'
+    mappings = 'snapshot_20171003'
+}
+
+repositories {
+    mavenCentral()
+}
+
+jar {
+    exclude 'META-INF/fml_cache_annotation.json'
+    exclude 'META-INF/fml_cache_class_versions.json'
+    manifest {
+        attributes([
+            'Specification-Title'   : 'hbmzz-rbmk',
+            'Specification-Vendor'  : 'hbmzzrbmk',
+            'Specification-Version' : '1',
+            'Implementation-Title'  : project.name,
+            'Implementation-Version': project.version
+        ])
+    }
+}
+
+// 独立附属 mod：不含音频解码器、不内置 OST，构建链路比主 mod 简单得多。
+// reobfJar 之后 FML 会把注解缓存塞回 jar，发布前再清一次。
+task stripDevCache {
+    dependsOn 'reobfJar'
+    doLast {
+        def target = file("${buildDir}/libs/${archivesBaseName}-${project.version}.jar")
+        if (!target.exists()) {
+            return
+        }
+        def tmp = new File(target.parentFile, target.name + '.tmp')
+        def zin = new java.util.zip.ZipFile(target)
+        def zout = new java.util.zip.ZipOutputStream(new FileOutputStream(tmp))
+        try {
+            for (def entry : zin.entries()) {
+                if (entry.name.startsWith('META-INF/fml_cache')) {
+                    continue
+                }
+                zout.putNextEntry(new java.util.zip.ZipEntry(entry.name))
+                if (!entry.isDirectory()) {
+                    zout.write(zin.getInputStream(entry).bytes)
+                }
+                zout.closeEntry()
+            }
+        } finally {
+            zout.close()
+            zin.close()
+        }
+        if (!target.delete()) {
+            throw new GradleException("could not replace ${target}")
+        }
+        tmp.renameTo(target)
+    }
+}
+
+assemble.dependsOn stripDevCache
