@@ -7,7 +7,7 @@
     "mcversion": "1.12.2",
     "authorList": ["Yang Sibo"],
     "credits": "Rod lid art derived from HBM's Nuclear Tech Mod (GPL-3.0). Control rod visuals flattened at render time only (level untouched) via a TESR wrapper over RenderRBMKControlRod.",
-    "logoFile": "",
+    "logoFile": "logo.png",
     "url": ""
   }
 ]
