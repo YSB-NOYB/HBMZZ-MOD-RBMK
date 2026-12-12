@@ -13,9 +13,10 @@ import org.apache.logging.log4j.Logger;
  * <ol>
  *   <li><b>棒贴图</b>：RBMK 控制棒（多色）与燃料棒（慢化同款）顶盖贴图，
  *       以资源包方式覆盖 NTM 同名贴图，覆盖全部衍生列（reasim / 慢化 / 自动）。</li>
- *   <li><b>控制棒 level 表现</b>：让控制棒随 level 升降直接到位，去掉 NTM
- *       {@code RenderRBMKControlRod} 里按 {@code partialTicks} 做的平滑插值——
- *       即“能拔出，但没有动画”。</li>
+ *   <li><b>控制棒表现</b>：<b>不动 {@code level}</b>。{@code level} 是物理量，服务端照旧以
+ *       {@code speed=0.00277}/tick（约 18 秒）逼近目标；这个 mod 只在
+ *       {@code RenderRBMKControlRod} 渲染的那一帧把用于位移的 {@code level}/{@code lastLevel}
+ *       临时归零，于是“棒能拔、但不抬起来”。</li>
  * </ol>
  */
 @Mod(
@@ -28,7 +29,7 @@ import org.apache.logging.log4j.Logger;
 public class HbmzzRbmk {
 
     public static final String MODID = "hbmzzrbmk";
-    public static final String VERSION = "1.0.0";
+    public static final String VERSION = "1.0.1";
 
     @Mod.Instance(MODID)
     public static HbmzzRbmk instance;
@@ -38,7 +39,7 @@ public class HbmzzRbmk {
     @Mod.EventHandler
     public void preInit(FMLPreInitializationEvent event) {
         logger = event.getModLog();
-        logger.info("HBMZZ-RBMK preInit: rod lid textures + control rod instant-level render");
+        logger.info("HBMZZ-RBMK preInit: rod lid textures + flush rod visuals (level untouched)");
     }
 
     @Mod.EventHandler

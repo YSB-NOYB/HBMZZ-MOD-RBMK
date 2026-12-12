@@ -2,11 +2,11 @@
   {
     "modid": "hbmzzrbmk",
     "name": "HBMZZ RBMK",
-    "description": "HBMZZ 的独立 RBMK 附属：重绘的控制棒（红/黄/绿/蓝/紫）与燃料棒（慢化同款）顶盖贴图，外加让控制棒随 level 升降直接到位、去掉平滑插值的渲染改动。不并入 HBMZZ 主 mod。",
-    "version": "1.0.0",
+    "description": "HBMZZ 的独立 RBMK 附属：重绘的控制棒（红/黄/绿/蓝/紫）与燃料棒（慢化同款）顶盖贴图，外加“控制棒照常 18 秒走 level、但模型不再抬起来”的纯渲染改动。不并入 HBMZZ 主 mod。",
+    "version": "1.0.1",
     "mcversion": "1.12.2",
     "authorList": ["Yang Sibo"],
-    "credits": "Rod lid art derived from HBM's Nuclear Tech Mod (GPL-3.0). Control rod level behaviour patched client-side via reflection on TileEntityRBMKControl.",
+    "credits": "Rod lid art derived from HBM's Nuclear Tech Mod (GPL-3.0). Control rod visuals flattened at render time only (level untouched) via a TESR wrapper over RenderRBMKControlRod.",
     "logoFile": "",
     "url": ""
   }
