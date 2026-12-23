@@ -10,7 +10,7 @@ buildscript {
 
 apply plugin: 'net.minecraftforge.gradle.forge'
 
-version = '1.0.2'
+version = '1.0.3'
 group = 'com.hbmzzrbmk'
 archivesBaseName = 'hbmzz-rbmk'
 
@@ -40,7 +40,9 @@ jar {
             'Specification-Vendor'  : 'hbmzzrbmk',
             'Specification-Version' : '1',
             'Implementation-Title'  : project.name,
-            'Implementation-Version': project.version
+            'Implementation-Version': project.version,
+            'FMLCorePlugin'         : 'com.hbmzzrbmk.core.LidCoreMod',
+            'FMLCorePluginContainsFMLMod': 'true'
         ])
     }
 }
